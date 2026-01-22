@@ -27,6 +27,7 @@ export function Navbar() {
     { href: "/viewpoint", label: "QUAN ĐIỂM ĐẢNG" },
     { href: "/debate", label: "PHẢN BIỆN" },
     { href: "/action", label: "HÀNH ĐỘNG" },
+    { href: "/quiz", label: "QUIZ" },
   ]
 
   return (
