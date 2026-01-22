@@ -50,7 +50,7 @@ export function Navbar() {
               <span className={cn("font-bold text-lg leading-tight uppercase", isScrolled ? "text-gray-900" : "text-gray-900")}>
                 Chủ Nghĩa Xã Hội
               </span>
-              <span className="text-xs text-red-600 font-semibold tracking-widest">KHOA HỌC & THỰC TIỄN</span>
+              <span className="text-xs text-red-600 font-semibold">KHOA HỌC & THỰC TIỄN</span>
             </div>
           </Link>
 

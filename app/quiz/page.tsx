@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Clock, Trophy, ChevronRight, RotateCcw } from "lucide-react"
-import * as XLSX from "xlsx"
 
 interface Question {
   stt: number
@@ -32,38 +31,21 @@ export default function QuizPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Load Excel file
+  // Load questions from JSON file
   useEffect(() => {
     const loadQuestions = async () => {
       try {
-        const response = await fetch("/data/Book1.xlsx")
+        const response = await fetch("/data/questions.json")
         if (!response.ok) {
-          throw new Error("Không thể tải file câu hỏi. Vui lòng đảm bảo file Book1.xlsx đã được đặt trong thư mục public/data/")
+          throw new Error("Không thể tải file câu hỏi. Vui lòng kiểm tra lại file questions.json trong thư mục public/data/")
         }
         
-        const arrayBuffer = await response.arrayBuffer()
-        const workbook = XLSX.read(arrayBuffer, { type: "array" })
-        const sheetName = workbook.SheetNames[0]
-        const worksheet = workbook.Sheets[sheetName]
-        const data = XLSX.utils.sheet_to_json(worksheet) as any[]
+        const data: Question[] = await response.json()
 
-        // Parse data
-        const parsedQuestions: Question[] = data.map((row: any) => ({
-          stt: row.STT || row.stt,
-          cauHoi: row["Câu hỏi"] || row.cauHoi || "",
-          dapAnA: row["Đáp án A"] || row.dapAnA || "",
-          dapAnB: row["Đáp án B"] || row.dapAnB || "",
-          dapAnC: row["Đáp án C"] || row.dapAnC || "",
-          dapAnD: row["Đáp án D"] || row.dapAnD || "",
-          dung: row["Đúng"] || row.dung || "",
-          giaiThich: row["Giải thích lí do"] || row.giaiThich || ""
-        }))
-
-        // Random 10 questions
-        const shuffled = [...parsedQuestions].sort(() => Math.random() - 0.5)
-        const selected = shuffled.slice(0, Math.min(10, shuffled.length))
+        // Shuffle all questions
+        const shuffled = [...data].sort(() => Math.random() - 0.5)
         
-        setQuestions(selected)
+        setQuestions(shuffled)
         setLoading(false)
       } catch (err) {
         console.error("Error loading questions:", err)
@@ -131,10 +113,10 @@ export default function QuizPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 text-lg">Đang tải câu hỏi...</p>
+      <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 flex items-center justify-center pt-20">
+        <div className="text-center animate-in fade-in duration-500">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-red-600 mx-auto mb-4"></div>
+          <p className="text-gray-600 text-lg font-semibold animate-pulse">Đang tải câu hỏi...</p>
         </div>
       </div>
     )
@@ -153,7 +135,7 @@ export default function QuizPage() {
               <p className="text-gray-700 mb-4">{error}</p>
               <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
                 <p className="text-sm text-yellow-700">
-                  <strong>Hướng dẫn:</strong> Vui lòng copy file <code className="bg-yellow-100 px-1 rounded">Book1.xlsx</code> vào thư mục <code className="bg-yellow-100 px-1 rounded">public/data/</code>
+                  <strong>Hướng dẫn:</strong> Vui lòng kiểm tra file <code className="bg-yellow-100 px-1 rounded">questions.json</code> trong thư mục <code className="bg-yellow-100 px-1 rounded">public/data/</code>
                 </p>
               </div>
               <Button onClick={() => window.location.reload()} variant="outline">
@@ -170,51 +152,34 @@ export default function QuizPage() {
 
   if (!gameStarted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 relative overflow-hidden pt-20">
+        {/* Decorative circles */}
+        <div className="absolute top-20 right-0 w-96 h-96 bg-yellow-200/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-200/20 rounded-full blur-3xl animate-pulse"></div>
         <Navbar />
-        <div className="container mx-auto px-4 py-16 flex items-center justify-center min-h-[80vh]">
-          <Card className="max-w-2xl w-full shadow-2xl">
-            <CardHeader className="text-center bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-t-lg">
-              <CardTitle className="text-4xl font-bold mb-2">Quiz Giám Sát Quyền Lực</CardTitle>
-              <p className="text-purple-100">Kiểm tra kiến thức của bạn!</p>
+        <div className="container mx-auto px-4 py-16 flex items-center justify-center min-h-[80vh] relative z-10">
+          <Card className="max-w-2xl w-full shadow-2xl border-2 border-yellow-200 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            <CardHeader className="text-center bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-t-lg py-8">
+              <Trophy className="w-16 h-16 mx-auto mb-4 animate-in zoom-in duration-500 delay-150" />
+              <CardTitle className="text-4xl font-bold mb-2 animate-in slide-in-from-top duration-500 delay-300">Quiz</CardTitle>
+              <p className="text-yellow-100 animate-in fade-in duration-500 delay-500">Kiểm tra kiến thức của bạn!</p>
             </CardHeader>
             <CardContent className="p-8">
               <div className="space-y-6">
-                <div className="bg-blue-50 rounded-lg p-6 border-2 border-blue-200">
-                  <h3 className="font-bold text-xl mb-4 text-blue-900"> Luật chơi:</h3>
-                  <ul className="space-y-3 text-gray-700">
-                    <li className="flex items-start">
-                      <span className="text-blue-600 mr-2">✓</span>
-                      <span>Tổng cộng <strong>10 câu hỏi</strong> được chọn ngẫu nhiên</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-600 mr-2">✓</span>
-                      <span>Mỗi câu hỏi có thời gian <strong>10 giây</strong></span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-600 mr-2">✓</span>
-                      <span>Chọn 1 trong 4 đáp án (A, B, C, D)</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-600 mr-2">✓</span>
-                      <span>Xem giải thích chi tiết sau mỗi câu</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-red-600 mr-2">X</span>
-                      <span>Hết giờ = tự động tính sai</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="text-center">
-                  <p className="text-gray-600 mb-2">Sẵn sàng chưa?</p>
+                
+              
+                <div className="text-center animate-in zoom-in duration-500 delay-1400">
+                  <div className="bg-white rounded-xl p-6 shadow-md mb-4 border border-orange-200">
+                    <p className="text-gray-700 font-bold mb-2 text-xl">🚀 Sẵn sàng thử thách?</p>
+                    <p className="text-gray-500 text-sm">Kiểm tra kiến thức về giám sát quyền lực của bạn!</p>
+                  </div>
                   <Button 
                     onClick={startGame} 
                     size="lg" 
-                    className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-12 py-6 text-xl rounded-full shadow-lg hover:shadow-xl transition-all"
+                    className="bg-gradient-to-r from-red-600 via-orange-600 to-yellow-600 hover:from-red-700 hover:via-orange-700 hover:to-yellow-700 text-white font-bold py-7 px-14 rounded-2xl shadow-2xl text-xl hover:scale-110 hover:shadow-orange-300/50 transition-all duration-300 animate-pulse"
                   >
-                    Bắt đầu chơi
-                    <ChevronRight className="ml-2 h-6 w-6" />
+                    Bắt Đầu Ngay
+                    <ChevronRight className="ml-2 h-7 w-7" />
                   </Button>
                 </div>
               </div>
@@ -243,32 +208,34 @@ export default function QuizPage() {
     }
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 relative overflow-hidden pt-20">
+        <div className="absolute top-20 right-0 w-96 h-96 bg-yellow-200/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-200/20 rounded-full blur-3xl animate-pulse"></div>
         <Navbar />
-        <div className="container mx-auto px-4 py-16">
-          <Card className="max-w-2xl mx-auto shadow-2xl">
-            <CardHeader className="text-center bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-t-lg">
-              <Trophy className="w-16 h-16 mx-auto mb-4" />
+        <div className="container mx-auto px-4 py-16 relative z-10">
+          <Card className="max-w-2xl mx-auto shadow-2xl border-2 border-yellow-200 animate-in zoom-in duration-700">
+            <CardHeader className="text-center bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-t-lg py-8">
+              <Trophy className="w-16 h-16 mx-auto mb-4 animate-bounce" />
               <CardTitle className="text-3xl font-bold">Kết quả</CardTitle>
             </CardHeader>
             <CardContent className="p-8 text-center">
-              <div className="mb-8">
-                <div className={`text-6xl font-bold mb-2 ${resultColor}`}>
+              <div className="mb-8 animate-in fade-in slide-in-from-bottom duration-500 delay-300">
+                <div className={`text-6xl font-bold mb-2 ${resultColor} animate-in zoom-in duration-500 delay-500`}>
                   {score}/{questions.length}
                 </div>
-                <p className="text-2xl text-gray-600 mb-4">{resultMessage}</p>
-                <div className="text-xl text-gray-500">
+                <p className="text-2xl text-gray-600 mb-4 animate-in fade-in duration-500 delay-700">{resultMessage}</p>
+                <div className="text-xl text-gray-500 animate-in fade-in duration-500 delay-900">
                   Điểm số: <span className="font-bold">{percentage.toFixed(0)}%</span>
                 </div>
               </div>
 
-              <Progress value={percentage} className="h-4 mb-8" />
+              <Progress value={percentage} className="h-4 mb-8 animate-in slide-in-from-left duration-1000 delay-1000" />
 
-              <div className="space-y-4">
+              <div className="space-y-4 animate-in fade-in duration-500 delay-1200">
                 <Button 
                   onClick={handleRestart} 
                   size="lg" 
-                  className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+                  className="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 hover:scale-105 transition-all"
                 >
                   <RotateCcw className="mr-2 h-5 w-5" />
                   Chơi lại
@@ -294,26 +261,28 @@ export default function QuizPage() {
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 relative overflow-hidden pt-20">
+      <div className="absolute top-20 right-0 w-96 h-96 bg-yellow-200/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-200/20 rounded-full blur-3xl animate-pulse"></div>
       <Navbar />
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header với thông tin game */}
-        <div className="max-w-4xl mx-auto mb-6">
-          <div className="flex justify-between items-center bg-white rounded-lg shadow-md p-4">
+        <div className="max-w-4xl mx-auto mb-6 animate-in slide-in-from-top duration-500">
+          <div className="flex justify-between items-center bg-white rounded-lg shadow-lg p-4 border-2 border-yellow-200">
             <div className="flex items-center space-x-4">
               <div className="text-center">
-                <p className="text-sm text-gray-500">Câu hỏi</p>
-                <p className="text-2xl font-bold text-blue-600">{currentQuestionIndex + 1}/{questions.length}</p>
+                <p className="text-sm text-gray-500 font-semibold">Câu hỏi</p>
+                <p className="text-2xl font-bold text-red-600">{currentQuestionIndex + 1}/{questions.length}</p>
               </div>
               <div className="h-10 w-px bg-gray-300"></div>
               <div className="text-center">
-                <p className="text-sm text-gray-500">Điểm</p>
+                <p className="text-sm text-gray-500 font-semibold">Điểm</p>
                 <p className="text-2xl font-bold text-green-600">{score}</p>
               </div>
             </div>
             
             <div className="flex items-center space-x-2">
-              <Clock className={`h-6 w-6 ${timeLeft <= 3 ? 'text-red-600 animate-pulse' : 'text-blue-600'}`} />
+              <Clock className={`h-6 w-6 ${timeLeft <= 3 ? 'text-red-600 animate-pulse' : 'text-orange-600'}`} />
               <span className={`text-3xl font-bold ${timeLeft <= 3 ? 'text-red-600' : 'text-gray-700'}`}>
                 {timeLeft}s
               </span>
@@ -324,8 +293,8 @@ export default function QuizPage() {
         </div>
 
         {/* Câu hỏi */}
-        <Card className="max-w-4xl mx-auto shadow-2xl">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-lg">
+        <Card className="max-w-4xl mx-auto shadow-2xl border-2 border-yellow-200 animate-in zoom-in duration-500">
+          <CardHeader className="bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-t-lg">
             <CardTitle className="text-2xl">
               {currentQuestion.cauHoi}
             </CardTitle>
@@ -348,7 +317,7 @@ export default function QuizPage() {
                     buttonClass += "bg-gray-100 border-gray-300 text-gray-500"
                   }
                 } else {
-                  buttonClass += "bg-white border-gray-300 hover:border-blue-500 hover:bg-blue-50"
+                  buttonClass += "bg-white border-gray-300 hover:border-red-500 hover:bg-red-50"
                 }
 
                 return (
@@ -369,20 +338,33 @@ export default function QuizPage() {
 
             {/* Giải thích */}
             {isAnswered && (
-              <div className="mt-6 p-6 bg-blue-50 rounded-lg border-2 border-blue-200 animate-in fade-in slide-in-from-bottom-4">
-                <h4 className="font-bold text-blue-900 mb-2 flex items-center">
-                  <span className="mr-2">💡</span>
-                  Giải thích:
-                </h4>
-                <p className="text-gray-700 leading-relaxed">{currentQuestion.giaiThich}</p>
+              <div className="mt-6 space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl border-2 border-yellow-300 shadow-lg">
+                  <h4 className="font-bold text-red-800 mb-3 flex items-center text-lg">
+                    <span className="mr-2 text-2xl">💡</span>
+                    Giải thích chi tiết:
+                  </h4>
+                  <p className="text-gray-700 leading-relaxed text-base">
+                    {currentQuestion.giaiThich || "Đáp án đúng là: " + currentQuestion.dung + ". " + (currentQuestion[`dapAn${currentQuestion.dung}` as keyof Question] as string)}
+                  </p>
+                </div>
                 
                 <Button 
                   onClick={handleNext} 
-                  className="mt-6 w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  className="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 hover:scale-105 transition-all shadow-lg"
                   size="lg"
                 >
-                  {currentQuestionIndex < questions.length - 1 ? "Câu tiếp theo" : "Xem kết quả"}
-                  <ChevronRight className="ml-2 h-5 w-5" />
+                  {currentQuestionIndex < questions.length - 1 ? (
+                    <>
+                      Câu tiếp theo
+                      <ChevronRight className="ml-2 h-5 w-5" />
+                    </>
+                  ) : (
+                    <>
+                      Xem kết quả
+                      <Trophy className="ml-2 h-5 w-5" />
+                    </>
+                  )}
                 </Button>
               </div>
             )}

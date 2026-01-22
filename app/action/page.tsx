@@ -25,7 +25,7 @@ export default function ActionPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-sm font-bold mb-6 border border-red-200 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-sm font-bold mb-6 border border-red-200 uppercase">
               <Users size={16} /> Chương 4 & Trách Nhiệm Xã Hội
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
@@ -35,7 +35,7 @@ export default function ActionPage() {
               </span>
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Phòng chống tham nhũng không chỉ là nhiệm vụ của Đảng, mà là trách nhiệm của toàn xã hội. 
+              Phòng chống tham nhũng không chỉ là nhiệm vụ của Đảng mà là trách nhiệm của toàn xã hội. 
               Sinh viên cần làm gì để góp phần xây dựng môi trường liêm chính?
             </p>
           </motion.div>
@@ -132,7 +132,7 @@ export default function ActionPage() {
                   className="object-cover"
                 />
                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <p className="text-white text-xl font-bold border-2 border-white px-6 py-2 rounded uppercase tracking-widest">Sức mạnh toàn dân</p>
+                    <p className="text-white text-xl font-bold border-2 border-white px-6 py-2 rounded uppercase">Sức mạnh toàn dân</p>
                  </div>
               </motion.div>
           </div>

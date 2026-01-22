@@ -25,7 +25,7 @@ export default function ViewpointPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-sm font-bold mb-6 border border-red-200 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-sm font-bold mb-6 border border-red-200 uppercase">
               <Shield size={16} /> Tư tưởng chỉ đạo
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
@@ -36,7 +36,7 @@ export default function ViewpointPage() {
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Phân tích quan điểm của cố Tổng Bí thư Nguyễn Phú Trọng về nguồn gốc tham nhũng và cơ chế 
-              "nhốt quyền lực trong lồng" để bảo vệ chế độ.
+              "nhốt quyền lực vào lồng" để bảo vệ chế độ.
             </p>
           </motion.div>
         </div>
@@ -73,7 +73,7 @@ export default function ViewpointPage() {
                   "Bất cứ ai nắm quyền lực mà không bị kiểm soát đều có xu hướng lạm quyền. 
                   Đây là quy luật chung của nhân loại."
                 </p>
-                <p className="text-sm font-bold text-red-700 uppercase tracking-wide">— Tổng Bí thư Nguyễn Phú Trọng</p>
+                <p className="text-sm font-bold text-red-700 uppercase">— Tổng Bí thư Nguyễn Phú Trọng</p>
               </div>
             </motion.div>
 
@@ -203,10 +203,10 @@ export default function ViewpointPage() {
                 <table className="w-full">
                   <thead>
                     <tr className="bg-white border-b-2 border-gray-100">
-                      <th className="p-5 text-left w-1/2 text-gray-400 font-medium uppercase tracking-wider text-sm">
+                      <th className="p-5 text-left w-1/2 text-gray-400 font-medium uppercase text-sm">
                         Đảng viên thoái hóa (Tham nhũng)
                       </th>
-                      <th className="p-5 text-left w-1/2 text-red-600 font-bold uppercase tracking-wider text-sm bg-red-50/50">
+                      <th className="p-5 text-left w-1/2 text-red-600 font-bold uppercase text-sm bg-red-50/50">
                         Bản chất Đảng chân chính
                       </th>
                     </tr>
@@ -267,8 +267,8 @@ export default function ViewpointPage() {
             viewport={{ once: true }}
             className="bg-gradient-to-r from-red-700 to-red-900 rounded-2xl p-10 text-center text-white shadow-2xl shadow-red-900/40"
           >
-            <h3 className="text-2xl font-bold mb-4 uppercase tracking-wider">Khẳng định</h3>
-            <p className="text-xl md:text-2xl font-serif italic leading-relaxed max-w-4xl mx-auto opacity-90">
+            <h3 className="text-2xl font-bold mb-4 uppercase">Khẳng định</h3>
+            <p className="text-xl md:text-2xl italic leading-relaxed max-w-4xl mx-auto opacity-90">
               "Không có vùng cấm, không có ngoại lệ, bất kể người đó là ai."
             </p>
             <div className="mt-8 pt-8 border-t border-red-500/30 flex flex-col md:flex-row justify-center items-center gap-4 text-red-200 text-sm">

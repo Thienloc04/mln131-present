@@ -124,3 +124,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Fix letter spacing for Vietnamese text - Must be outside @layer */
+* {
+  letter-spacing: normal !important;
+}
+
+.uppercase,
+.font-serif,
+.font-bold,
+h1, h2, h3, h4, h5, h6, p, span, div {
+  letter-spacing: 0 !important;
+}
