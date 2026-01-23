@@ -27,7 +27,7 @@ export function Navbar() {
     { href: "/viewpoint", label: "QUAN ĐIỂM ĐẢNG" },
     { href: "/debate", label: "PHẢN BIỆN" },
     { href: "/action", label: "HÀNH ĐỘNG" },
-    { href: "/quiz", label: "QUIZ" },
+    { href: "/quiz", label: "MINIGAME" },
   ]
 
   return (
@@ -50,7 +50,7 @@ export function Navbar() {
               <span className={cn("font-bold text-lg leading-tight uppercase", isScrolled ? "text-gray-900" : "text-gray-900")}>
                 Chủ Nghĩa Xã Hội
               </span>
-              <span className="text-xs text-red-600 font-semibold">KHOA HỌC & THỰC TIỄN</span>
+              <span className="text-xs text-red-600 font-semibold">KHOA HỌC</span>
             </div>
           </Link>
 
