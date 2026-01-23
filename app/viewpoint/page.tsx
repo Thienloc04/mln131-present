@@ -150,7 +150,6 @@ export default function ViewpointPage() {
                     <item.icon size={24} />
                   </div>
                   <h3 className="text-xl font-bold text-gray-800 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
